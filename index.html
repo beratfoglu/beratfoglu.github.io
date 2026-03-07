@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>beratfoglu — AI & Backend Developer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23050508'/><rect width='16' height='16' rx='3' fill='none' stroke='%2300ff9f' stroke-width='1' opacity='0.5'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Courier New, monospace' font-weight='900' font-size='7.5' fill='%2300ff9f'>BF</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --green:  #00ff9f;
+  --red:    #ff003c;
+  --blue:   #00cfff;
+  --yellow: #ffe600;
+  --purple: #b44fff;
+  --bg:     #050508;
+  --bg2:    #09090f;
+  --bg3:    #0e0e18;
+  --border: rgba(0,255,159,0.12);
+  --text:   #b8c4d8;
+  --muted:  #3d4f68;
+  --mono:   'Share Tech Mono', monospace;
+  --display:'Orbitron', monospace;
+  --body:   'Rajdhani', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.6; overflow-x: hidden; cursor: none; }
+a, button { cursor: none; }
+::selection { background: var(--green); color: #000; }
+
+#cur-dot, #cur-ring { position: fixed; pointer-events: none; z-index: 9999; border-radius: 50%; transform: translate(-50%,-50%); top: -100px; left: -100px; }
+#cur-dot { width: 7px; height: 7px; background: var(--green); box-shadow: 0 0 8px var(--green); }
+#cur-ring { width: 30px; height: 30px; border: 1px solid rgba(0,255,159,.45); transition: width .15s, height .15s, border-color .15s; }
+
+body::after { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.04) 2px, rgba(0,0,0,.04) 4px); pointer-events: none; z-index: 8888; }
+
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 4rem; background: rgba(5,5,8,.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+.nav-logo { font-family: var(--display); font-size: .82rem; font-weight: 700; color: var(--green); letter-spacing: .22em; text-decoration: none; }
+.nav-logo em { color: var(--muted); font-style: normal; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a { font-family: var(--mono); font-size: .72rem; color: var(--muted); text-decoration: none; letter-spacing: .1em; transition: color .2s; }
+.nav-links a:hover { color: var(--green); }
+
+/* LANG TOGGLE */
+.lang-toggle { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; background: transparent; border: 1px solid var(--border); color: var(--muted); padding: .28rem .75rem; transition: border-color .2s; display: flex; align-items: center; gap: .35rem; }
+.lang-toggle:hover { border-color: rgba(0,255,159,.3); }
+.lang-toggle .lbl { transition: color .2s; }
+.lang-toggle .lbl.active { color: var(--green); }
+.lang-toggle .sep { opacity: .35; }
+
+section { padding: 7rem 4rem; }
+.sec-header { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 3.5rem; }
+.sec-num { font-family: var(--mono); font-size: .68rem; color: var(--green); letter-spacing: .2em; }
+.sec-title { font-family: var(--display); font-size: clamp(1.3rem,2.5vw,1.8rem); font-weight: 700; color: #fff; letter-spacing: .06em; }
+.sec-line { flex: 1; height: 1px; background: var(--border); }
+
+#hero { min-height: 100vh; display: flex; align-items: center; padding: 9rem 4rem 5rem; position: relative; overflow: hidden; }
+.hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,255,159,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,159,.025) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 75% 75% at 40% 50%, black 20%, transparent 100%); mask-image: radial-gradient(ellipse 75% 75% at 40% 50%, black 20%, transparent 100%); }
+.hero-glow { position: absolute; width: 700px; height: 700px; background: radial-gradient(circle, rgba(0,255,159,.035) 0%, transparent 65%); top: 50%; left: 30%; transform: translate(-50%,-50%); pointer-events: none; }
+.hero-content { position: relative; z-index: 1; max-width: 820px; }
+.hero-eyebrow { font-family: var(--mono); font-size: .72rem; color: var(--green); letter-spacing: .3em; margin-bottom: 1.4rem; min-height: 1.2rem; display: flex; align-items: center; gap: .8rem; }
+.hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--green); flex-shrink: 0; }
+.hero-name { font-family: var(--display); font-size: clamp(3.2rem, 9vw, 7rem); font-weight: 900; line-height: .92; letter-spacing: -.02em; color: #fff; margin-bottom: .9rem; }
+.hero-name .g { color: var(--green); }
+.glitch { position: relative; display: inline-block; }
+.glitch::before, .glitch::after { content: attr(data-text); position: absolute; top: 0; left: 0; font-family: inherit; font-size: inherit; font-weight: inherit; letter-spacing: inherit; }
+.glitch::before { color: var(--red); clip-path: polygon(0 0,100% 0,100% 38%,0 38%); animation: g1 5s infinite; }
+.glitch::after { color: var(--blue); clip-path: polygon(0 62%,100% 62%,100% 100%,0 100%); animation: g2 5s infinite; }
+@keyframes g1 { 0%,88%,100%{transform:none;opacity:0} 90%{transform:translateX(-3px);opacity:.8} 92%{transform:translateX(2px);opacity:0} }
+@keyframes g2 { 0%,88%,100%{transform:none;opacity:0} 91%{transform:translateX(3px);opacity:.8} 93%{transform:translateX(-2px);opacity:0} }
+.hero-sub { font-family: var(--mono); font-size: clamp(.78rem,1.5vw,1rem); color: var(--muted); letter-spacing: .14em; margin-bottom: 1.8rem; }
+.hero-sub .hl { color: var(--blue); }
+.hero-bio { font-size: 1.05rem; color: var(--text); max-width: 530px; line-height: 1.85; margin-bottom: 2.6rem; font-weight: 300; }
+.hero-bio strong { color: var(--green); font-weight: 600; }
+.cta-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; padding: .8rem 2rem; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; transition: all .22s; clip-path: polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); }
+.btn-primary { background: var(--green); color: #000; font-weight: 700; }
+.btn-primary:hover { background: #fff; box-shadow: 0 0 28px rgba(0,255,159,.35); }
+.btn-ghost { border: 1px solid var(--border); color: var(--muted); background: transparent; }
+.btn-ghost:hover { border-color: var(--green); color: var(--green); background: rgba(0,255,159,.04); }
+
+#about { background: var(--bg2); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.about-text p { font-size: 1rem; color: var(--text); line-height: 1.9; margin-bottom: 1.4rem; font-weight: 300; }
+.about-text strong { color: var(--green); font-weight: 600; }
+.terminal { background: var(--bg3); border: 1px solid var(--border); font-family: var(--mono); font-size: .78rem; }
+.t-bar { display: flex; align-items: center; gap: .45rem; padding: .6rem 1rem; background: rgba(255,255,255,.02); border-bottom: 1px solid var(--border); }
+.t-dot { width: 10px; height: 10px; border-radius: 50%; }
+.t-dot.r { background: #ff5f57; } .t-dot.y { background: #ffbd2e; } .t-dot.g { background: #28ca41; }
+.t-title { margin-left: auto; color: var(--muted); font-size: .62rem; letter-spacing: .1em; }
+.t-body { padding: 1.4rem 1.6rem; line-height: 1.8; }
+.t-prompt { color: var(--green); } .t-cmd { color: var(--blue); }
+.t-out { color: var(--muted); padding-left: 1rem; display: block; }
+.t-out.hi { color: var(--green); }
+.t-cursor { display: inline-block; width: 7px; height: 13px; background: var(--green); vertical-align: middle; margin-left: 2px; animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+#projects { background: var(--bg); }
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+.card { background: var(--bg2); border: 1px solid var(--border); padding: 2rem; position: relative; transition: transform .28s, border-color .28s, box-shadow .28s; overflow: hidden; }
+.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--green); transform: scaleX(0); transform-origin: left; transition: transform .28s; }
+.card:hover { transform: translateY(-5px); border-color: rgba(0,255,159,.28); box-shadow: 0 22px 44px rgba(0,0,0,.5); }
+.card:hover::before { transform: scaleX(1); }
+.card.featured { grid-column: span 2; background: linear-gradient(135deg, var(--bg2), rgba(0,255,159,.015)); border-color: rgba(0,255,159,.2); }
+.card.featured::before { background: linear-gradient(90deg, var(--green), var(--blue)); }
+.badge { font-family: var(--mono); font-size: .58rem; letter-spacing: .18em; padding: .18rem .6rem; border: 1px solid; display: inline-block; margin-bottom: .9rem; }
+.badge-f { border-color: var(--green); color: var(--green); background: rgba(0,255,159,.05); }
+.badge-m { border-color: var(--blue); color: var(--blue); background: rgba(0,207,255,.05); }
+.badge-s { border-color: var(--red); color: var(--red); background: rgba(255,0,60,.05); }
+.card-title { font-family: var(--display); font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: .5rem; letter-spacing: .04em; }
+.card-desc { font-size: .95rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.4rem; font-weight: 300; }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.4rem; }
+.tag { font-family: var(--mono); font-size: .62rem; color: var(--muted); background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); padding: .18rem .55rem; letter-spacing: .04em; }
+.card-link { font-family: var(--mono); font-size: .7rem; color: var(--green); text-decoration: none; letter-spacing: .1em; display: inline-flex; align-items: center; gap: .4rem; transition: gap .2s; }
+.card-link:hover { gap: .8rem; }
+
+#stack { background: var(--bg2); }
+.stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.stack-cat { background: var(--bg3); border: 1px solid var(--border); padding: 1.4rem; transition: border-color .2s; }
+.stack-cat:hover { border-color: rgba(0,255,159,.22); }
+.cat-title { font-family: var(--mono); font-size: .62rem; color: var(--green); letter-spacing: .2em; margin-bottom: .9rem; padding-bottom: .7rem; border-bottom: 1px solid var(--border); }
+.stack-items { display: flex; flex-direction: column; gap: .5rem; }
+.stack-item { display: flex; align-items: center; gap: .55rem; font-size: .9rem; color: var(--text); font-weight: 300; }
+.dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.dp { background: var(--purple); box-shadow: 0 0 5px var(--purple); }
+.db { background: var(--blue);   box-shadow: 0 0 5px var(--blue); }
+.dr { background: var(--red);    box-shadow: 0 0 5px var(--red); }
+.dy { background: var(--yellow); box-shadow: 0 0 5px var(--yellow); }
+
+#contact { background: var(--bg); }
+.contact-wrap { max-width: 680px; margin: 0 auto; text-align: center; }
+.contact-eye { font-family: var(--mono); font-size: .7rem; color: var(--muted); letter-spacing: .22em; margin-bottom: .9rem; }
+.contact-h { font-family: var(--display); font-size: clamp(2rem,5vw,3.4rem); font-weight: 900; color: #fff; line-height: 1; margin-bottom: 1.3rem; }
+.contact-h .g { color: var(--green); }
+.contact-p { font-size: .98rem; color: var(--muted); margin-bottom: 2.8rem; font-weight: 300; }
+.contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 2.4rem; }
+.c-link { display: flex; align-items: center; gap: .7rem; font-family: var(--mono); font-size: .75rem; color: var(--text); text-decoration: none; padding: .9rem 1.8rem; border: 1px solid var(--border); letter-spacing: .1em; transition: all .22s; }
+.c-link:hover { border-color: var(--green); color: var(--green); background: rgba(0,255,159,.03); }
+.c-link svg { opacity: .55; transition: opacity .2s; flex-shrink: 0; }
+.c-link:hover svg { opacity: 1; }
+.contact-email { font-family: var(--mono); font-size: .82rem; color: var(--muted); }
+.contact-email a { color: var(--green); text-decoration: none; }
+.contact-email a:hover { opacity: .75; }
+
+footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.foot-l { font-family: var(--mono); font-size: .62rem; color: var(--muted); letter-spacing: .08em; }
+.foot-l span { color: var(--green); }
+.foot-r { font-family: var(--mono); font-size: .62rem; color: var(--muted); letter-spacing: .08em; }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 960px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 5rem 1.5rem; }
+  #hero { padding: 8rem 1.5rem 4rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .card.featured { grid-column: span 1; }
+  .stack-grid { grid-template-columns: repeat(2,1fr); }
+  footer { padding: 1.5rem; flex-direction: column; gap: .5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+
+<nav>
+  <a href="#hero" class="nav-logo">berat<em>foglu</em></a>
+  <ul class="nav-links">
+    <li><a href="#about" data-en="About" data-tr="Hakkımda">About</a></li>
+    <li><a href="#projects" data-en="Projects" data-tr="Projeler">Projects</a></li>
+    <li><a href="#stack" data-en="Stack" data-tr="Stack">Stack</a></li>
+    <li><a href="#contact" data-en="Contact" data-tr="İletişim">Contact</a></li>
+    <li>
+      <button class="lang-toggle" onclick="toggleLang()">
+        <span class="lbl active" id="lbl-en">EN</span>
+        <span class="sep">/</span>
+        <span class="lbl" id="lbl-tr">TR</span>
+      </button>
+    </li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow"><span id="eyebrow-text"></span></p>
+    <h1 class="hero-name"><span class="glitch" data-text="beratfoglu">berat<span class="g">foglu</span></span></h1>
+    <p class="hero-sub">// <span class="hl" data-en="AI &amp; Backend Developer" data-tr="AI &amp; Backend Geliştirici">AI &amp; Backend Developer</span> &mdash; <span data-en="4th Year CS Student" data-tr="4. Sınıf Bilgisayar Müh.">4th Year CS Student</span></p>
+    <p class="hero-bio" data-en="Building privacy-first tools at the intersection of <strong>machine learning</strong>, <strong>cybersecurity</strong>, and <strong>backend engineering</strong>. I design systems that leave no trace." data-tr="<strong>Makine öğrenmesi</strong>, <strong>siber güvenlik</strong> ve <strong>backend mühendisliğinin</strong> kesişiminde gizlilik odaklı araçlar geliştiriyorum. İz bırakmayan sistemler tasarlıyorum.">
+      Building privacy-first tools at the intersection of <strong>machine learning</strong>,
+      <strong>cybersecurity</strong>, and <strong>backend engineering</strong>.
+      I design systems that leave no trace.
+    </p>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary" data-en="VIEW PROJECTS →" data-tr="PROJELERİ GÖR →">VIEW PROJECTS &rarr;</a>
+      <a href="#contact" class="btn btn-ghost" data-en="GET IN TOUCH" data-tr="İLETİŞİME GEÇ">GET IN TOUCH</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-header reveal">
+    <span class="sec-num">01 //</span>
+    <h2 class="sec-title" data-en="ABOUT" data-tr="HAKKIMDA">ABOUT</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p data-en="I'm a 4th year Computer Engineering student focused on <strong>AI engineering</strong>, <strong>security engineering</strong>, and <strong>machine learning</strong>. My approach: build iteratively, always push further than the last project." data-tr="<strong>AI mühendisliği</strong>, <strong>güvenlik mühendisliği</strong> ve <strong>makine öğrenmesi</strong> üzerine odaklanan 4. sınıf Bilgisayar Mühendisliği öğrencisiyim. Yaklaşımım: iteratif inşa et, her projede bir öncekinin ötesine geç.">I'm a 4th year Computer Engineering student focused on <strong>AI engineering</strong>, <strong>security engineering</strong>, and <strong>machine learning</strong>. My approach: build iteratively, always push further than the last project.</p>
+      <p data-en="Starting from simple ML classifiers, I've progressively built more complex systems — culminating in <strong>NetRunner</strong>, a 12-tool privacy toolkit combining NLP, transformer models, headless browsers, and Docker microservices." data-tr="Basit ML sınıflandırıcılardan başlayarak giderek daha karmaşık sistemler kurdum — NLP, transformer modeller, headless tarayıcılar ve Docker mikro servislerini bir araya getiren 12 araçlık gizlilik paketi <strong>NetRunner</strong> ile sonuçlandı.">Starting from simple ML classifiers, I've progressively built more complex systems — culminating in <strong>NetRunner</strong>, a 12-tool privacy toolkit combining NLP, transformer models, headless browsers, and Docker microservices.</p>
+      <p style="color: var(--green); font-style: italic; border-left: 2px solid var(--green); padding-left: 1rem; margin-top: 1.8rem;" data-en="I believe creativity and vision matter more than raw technical depth in the AI era. Privacy as a design principle, not an afterthought." data-tr="AI çağında yaratıcılık ve vizyon, ham teknik derinlikten daha önemlidir. Gizlilik bir tasarım ilkesi olmalı, sonradan akla gelen bir şey değil.">I believe creativity and vision matter more than raw technical depth in the AI era. Privacy as a design principle, not an afterthought.</p>
+    </div>
+    <div class="terminal reveal">
+      <div class="t-bar">
+        <div class="t-dot r"></div>
+        <div class="t-dot y"></div>
+        <div class="t-dot g"></div>
+        <span class="t-title">berat@netrunner:~</span>
+      </div>
+      <div class="t-body">
+        <div><span class="t-prompt">&#10095; </span><span class="t-cmd">whoami</span></div>
+        <span class="t-out hi">berat_fettahoglu</span>
+        <div style="margin-top:.7rem"><span class="t-prompt">&#10095; </span><span class="t-cmd">cat status.json</span></div>
+        <span class="t-out">&#123; "role": "AI &amp; Backend Developer",</span>
+        <span class="t-out">&nbsp;&nbsp;"year": "4th Year CS",</span>
+        <span class="t-out">&nbsp;&nbsp;"focus": ["ML","AI","Backend"],</span>
+        <span class="t-out hi">&nbsp;&nbsp;"available": true &#125;</span>
+        <div style="margin-top:.7rem"><span class="t-prompt">&#10095; </span><span class="t-cmd">ls projects/</span></div>
+        <span class="t-out hi">NetRunner/&nbsp; Cerberus/&nbsp; SentinelAI/</span>
+        <span class="t-out">PostWatchAI/&nbsp; FakeNewsDetector/</span>
+        <div style="margin-top:.7rem"><span class="t-prompt">&#10095; </span><span class="t-cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-header reveal">
+    <span class="sec-num">02 //</span>
+    <h2 class="sec-title" data-en="PROJECTS" data-tr="PROJELER">PROJECTS</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="card featured reveal">
+      <span class="badge badge-f">FLAGSHIP</span>
+      <h3 class="card-title">NetRunner</h3>
+      <p class="card-desc" data-en="A cyberpunk-inspired digital privacy toolkit. 12 tools, local AI, zero data stored. Built with Python microservices, transformer models, and Docker — all running on your own machine." data-tr="Siber punk temalı dijital gizlilik araç seti. 12 araç, yerel AI, sıfır veri depolama. Python mikro servisleri, transformer modeller ve Docker ile inşa edildi — tamamen kendi makinende çalışır.">A cyberpunk-inspired digital privacy toolkit. 12 tools, local AI, zero data stored. Built with Python microservices, transformer models, and Docker — all running on your own machine.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">DistilBERT</span><span class="tag">spaCy</span>
+        <span class="tag">Playwright</span><span class="tag">Docker</span><span class="tag">Flask</span>
+      </div>
+      <a href="https://github.com/beratfoglu/NetRunner" target="_blank" class="card-link" data-en="VIEW ON GITHUB →" data-tr="GITHUB'DA GÖR →">VIEW ON GITHUB &rarr;</a>
+    </div>
+
+    <div class="card reveal">
+      <span class="badge badge-m">ML / FINTECH</span>
+      <h3 class="card-title">Cerberus</h3>
+      <p class="card-desc" data-en="Real-time credit card fraud detection with an interactive dashboard for threshold tuning and live transaction analysis." data-tr="Eşik ayarı ve canlı işlem analizi için interaktif dashboard ile gerçek zamanlı kredi kartı dolandırıcılığı tespiti.">Real-time credit card fraud detection with an interactive dashboard for threshold tuning and live transaction analysis.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Random Forest</span>
+      </div>
+      <a href="https://github.com/beratfoglu/Cerberus" target="_blank" class="card-link" data-en="VIEW ON GITHUB →" data-tr="GITHUB'DA GÖR →">VIEW ON GITHUB &rarr;</a>
+    </div>
+
+    <div class="card reveal">
+      <span class="badge badge-s">SECURITY / ML</span>
+      <h3 class="card-title">Sentinel AI</h3>
+      <p class="card-desc" data-en="Phishing URL detection engine. Custom TF-IDF feature engineering with Random Forest — the standalone model powering NetRunner's URL analysis." data-tr="Phishing URL tespit motoru. Özel TF-IDF özellik mühendisliği ve Random Forest — NetRunner'ın URL analizini güçlendiren bağımsız model.">Phishing URL detection engine. Custom TF-IDF feature engineering with Random Forest — the standalone model powering NetRunner's URL analysis.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">TF-IDF</span><span class="tag">Random Forest</span>
+      </div>
+      <a href="https://github.com/beratfoglu/sentinel-ai" target="_blank" class="card-link" data-en="VIEW ON GITHUB →" data-tr="GITHUB'DA GÖR →">VIEW ON GITHUB &rarr;</a>
+    </div>
+
+    <div class="card reveal">
+      <span class="badge badge-m">NLP / ML</span>
+      <h3 class="card-title">Fake News Detector</h3>
+      <p class="card-desc" data-en="NLP-powered fake news classification. The project that started the journey into machine learning and text analysis." data-tr="NLP destekli sahte haber sınıflandırması. Makine öğrenmesi ve metin analizine giden yolculuğu başlatan proje.">NLP-powered fake news classification. The project that started the journey into machine learning and text analysis.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Classification</span>
+      </div>
+      <a href="https://github.com/beratfoglu/Fake-News-Detection-Project" target="_blank" class="card-link" data-en="VIEW ON GITHUB →" data-tr="GITHUB'DA GÖR →">VIEW ON GITHUB &rarr;</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="stack">
+  <div class="sec-header reveal">
+    <span class="sec-num">03 //</span>
+    <h2 class="sec-title" data-en="TECH STACK" data-tr="TEKNOLOJİLER">TECH STACK</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="stack-grid">
+    <div class="stack-cat reveal">
+      <div class="cat-title">AI / ML</div>
+      <div class="stack-items">
+        <div class="stack-item"><div class="dot dp"></div>HuggingFace Transformers</div>
+        <div class="stack-item"><div class="dot dp"></div>DistilBERT / BERT</div>
+        <div class="stack-item"><div class="dot dp"></div>scikit-learn</div>
+        <div class="stack-item"><div class="dot dp"></div>PyTorch</div>
+        <div class="stack-item"><div class="dot dp"></div>spaCy</div>
+        <div class="stack-item"><div class="dot dp"></div>Random Forest</div>
+        <div class="stack-item"><div class="dot dp"></div>TF-IDF Vectorization</div>
+        <div class="stack-item"><div class="dot dp"></div>Shannon Entropy</div>
+        <div class="stack-item"><div class="dot dp"></div>Groq API (LLaMA 3.3)</div>
+      </div>
+    </div>
+    <div class="stack-cat reveal">
+      <div class="cat-title">BACKEND</div>
+      <div class="stack-items">
+        <div class="stack-item"><div class="dot db"></div>Python 3</div>
+        <div class="stack-item"><div class="dot db"></div>Flask + Flask-CORS</div>
+        <div class="stack-item"><div class="dot db"></div>SQLite</div>
+        <div class="stack-item"><div class="dot db"></div>REST APIs</div>
+        <div class="stack-item"><div class="dot db"></div>Playwright</div>
+        <div class="stack-item"><div class="dot db"></div>Pillow (EXIF)</div>
+        <div class="stack-item"><div class="dot db"></div>Pandas / NumPy</div>
+        <div class="stack-item"><div class="dot db"></div>HaveIBeenPwned API</div>
+        <div class="stack-item"><div class="dot db"></div>Mail.tm API</div>
+      </div>
+    </div>
+    <div class="stack-cat reveal">
+      <div class="cat-title">DEVOPS</div>
+      <div class="stack-items">
+        <div class="stack-item"><div class="dot dy"></div>Docker</div>
+        <div class="stack-item"><div class="dot dy"></div>Docker Compose</div>
+        <div class="stack-item"><div class="dot dy"></div>Git / GitHub</div>
+        <div class="stack-item"><div class="dot dy"></div>Linux</div>
+        <div class="stack-item"><div class="dot dy"></div>Microservices (x9)</div>
+      </div>
+    </div>
+    <div class="stack-cat reveal">
+      <div class="cat-title">FRONTEND</div>
+      <div class="stack-items">
+        <div class="stack-item"><div class="dot dr"></div>HTML5 / CSS3</div>
+        <div class="stack-item"><div class="dot dr"></div>JavaScript ES2022</div>
+        <div class="stack-item"><div class="dot dr"></div>Canvas API</div>
+        <div class="stack-item"><div class="dot dr"></div>WebRTC APIs</div>
+        <div class="stack-item"><div class="dot dr"></div>Web Crypto API</div>
+        <div class="stack-item"><div class="dot dr"></div>Fetch API</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap reveal">
+    <p class="contact-eye" data-en="// OPEN TO OPPORTUNITIES" data-tr="// FIRSATLARA AÇIĞIM">// OPEN TO OPPORTUNITIES</p>
+    <h2 class="contact-h">LET'S <span class="g">CONNECT</span></h2>
+    <p class="contact-p" data-en="Open to internships, collaborations, and interesting projects." data-tr="Staj, iş birliği ve ilginç projelere açığım.">Open to internships, collaborations, and interesting projects.</p>
+    <div class="contact-links">
+      <a href="https://github.com/beratfoglu" target="_blank" class="c-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/beratfoglu/" target="_blank" class="c-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+    </div>
+    <p class="contact-email">
+      <span data-en="or reach me at" data-tr="ya da bana ulaş:">or reach me at</span> <a href="mailto:beratfettahoglu@gmail.com">beratfettahoglu@gmail.com</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p class="foot-l">&copy; 2026 <span>beratfoglu</span> &mdash; Leave no trace. Trust no node.</p>
+  <p class="foot-r">Built with vanilla HTML/CSS/JS</p>
+</footer>
+
+<script>
+const dot  = document.getElementById('cur-dot');
+const ring = document.getElementById('cur-ring');
+let mx = -200, my = -200, rx = -200, ry = -200;
+
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+function animCursor() {
+  rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+  dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.width = '46px'; ring.style.height = '46px'; ring.style.borderColor = 'rgba(0,255,159,.75)'; });
+  el.addEventListener('mouseleave', () => { ring.style.width = '30px'; ring.style.height = '30px'; ring.style.borderColor = 'rgba(0,255,159,.45)'; });
+});
+
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('in'), i * 90); revealObs.unobserve(entry.target); }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+const eyebrow = document.getElementById('eyebrow-text');
+const words = 'INITIALIZING PROFILE...';
+let i = 0;
+function type() { if (i < words.length) { eyebrow.textContent += words[i++]; setTimeout(type, 55); } }
+setTimeout(type, 500);
+
+// LANG TOGGLE
+let lang = 'en';
+function toggleLang() {
+  lang = lang === 'en' ? 'tr' : 'en';
+  document.getElementById('lbl-en').classList.toggle('active', lang === 'en');
+  document.getElementById('lbl-tr').classList.toggle('active', lang === 'tr');
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.innerHTML = el.getAttribute('data-' + lang);
+  });
+}
+</script>
+</body>
+</html>
