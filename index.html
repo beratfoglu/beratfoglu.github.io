@@ -62,7 +62,7 @@ nav {
 
 /* desktop links */
 .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
-.nav-links a { font-family: var(--mono); font-size: .72rem; color: var(--muted); text-decoration: none; letter-spacing: .1em; transition: color .2s; }
+.nav-links a { font-family: var(--mono); font-size: .72rem; color: var(--text); text-decoration: none; letter-spacing: .1em; transition: color .2s; }
 .nav-links a:hover { color: var(--green); }
 
 /* lang toggle (shared style) */
@@ -107,7 +107,7 @@ nav {
   margin-bottom: 2.8rem;
 }
 .nav-drawer ul a {
-  font-family: var(--mono); font-size: 1rem; color: var(--muted);
+  font-family: var(--mono); font-size: 1rem; color: var(--text);
   text-decoration: none; letter-spacing: .22em;
   transition: color .2s; display: block; padding: .3rem 0;
 }
@@ -143,7 +143,7 @@ section { padding: 7rem 4rem; }
 .btn { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; padding: .8rem 2rem; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; transition: all .22s; clip-path: polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); }
 .btn-primary { background: var(--green); color: #000; font-weight: 700; }
 .btn-primary:hover { background: #fff; box-shadow: 0 0 28px rgba(0,255,159,.35); }
-.btn-ghost { border: 1px solid var(--border); color: var(--muted); background: transparent; }
+.btn-ghost { border: 1px solid var(--border); color: var(--text); background: transparent; }
 .btn-ghost:hover { border-color: var(--green); color: var(--green); background: rgba(0,255,159,.04); }
 
 #about { background: var(--bg2); }
@@ -174,10 +174,11 @@ section { padding: 7rem 4rem; }
 .badge-f { border-color: var(--green); color: var(--green); background: rgba(0,255,159,.05); }
 .badge-m { border-color: var(--blue); color: var(--blue); background: rgba(0,207,255,.05); }
 .badge-s { border-color: var(--red); color: var(--red); background: rgba(255,0,60,.05); }
+.badge-h { border-color: var(--purple); color: var(--purple); background: rgba(180,79,255,.05); }
 .card-title { font-family: var(--display); font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: .5rem; letter-spacing: .04em; }
-.card-desc { font-size: .95rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.4rem; font-weight: 300; }
+.card-desc { font-size: .95rem; color: var(--text); line-height: 1.75; margin-bottom: 1.4rem; font-weight: 300; }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.4rem; }
-.tag { font-family: var(--mono); font-size: .62rem; color: var(--muted); background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); padding: .18rem .55rem; letter-spacing: .04em; }
+.tag { font-family: var(--mono); font-size: .62rem; color: var(--text); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); padding: .18rem .55rem; letter-spacing: .04em; }
 .card-link { font-family: var(--mono); font-size: .7rem; color: var(--green); text-decoration: none; letter-spacing: .1em; display: inline-flex; align-items: center; gap: .4rem; transition: gap .2s; }
 .card-link:hover { gap: .8rem; }
 
@@ -196,16 +197,16 @@ section { padding: 7rem 4rem; }
 
 #contact { background: var(--bg); }
 .contact-wrap { max-width: 680px; margin: 0 auto; text-align: center; }
-.contact-eye { font-family: var(--mono); font-size: .7rem; color: var(--muted); letter-spacing: .22em; margin-bottom: .9rem; }
+.contact-eye { font-family: var(--mono); font-size: .7rem; color: var(--green); letter-spacing: .22em; margin-bottom: .9rem; }
 .contact-h { font-family: var(--display); font-size: clamp(2rem,5vw,3.4rem); font-weight: 900; color: #fff; line-height: 1; margin-bottom: 1.3rem; }
 .contact-h .g { color: var(--green); }
-.contact-p { font-size: .98rem; color: var(--muted); margin-bottom: 2.8rem; font-weight: 300; }
+.contact-p { font-size: .98rem; color: var(--text); margin-bottom: 2.8rem; font-weight: 300; }
 .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 2.4rem; }
 .c-link { display: flex; align-items: center; gap: .7rem; font-family: var(--mono); font-size: .75rem; color: var(--text); text-decoration: none; padding: .9rem 1.8rem; border: 1px solid var(--border); letter-spacing: .1em; transition: all .22s; }
 .c-link:hover { border-color: var(--green); color: var(--green); background: rgba(0,255,159,.03); }
 .c-link svg { opacity: .55; transition: opacity .2s; flex-shrink: 0; }
 .c-link:hover svg { opacity: 1; }
-.contact-email { font-family: var(--mono); font-size: .82rem; color: var(--muted); }
+.contact-email { font-family: var(--mono); font-size: .82rem; color: var(--text); }
 .contact-email a { color: var(--green); text-decoration: none; }
 .contact-email a:hover { opacity: .75; }
 
@@ -324,8 +325,8 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
         <span class="t-out">&nbsp;&nbsp;"focus": ["ML","AI","Backend"],</span>
         <span class="t-out hi">&nbsp;&nbsp;"available": true &#125;</span>
         <div style="margin-top:.7rem"><span class="t-prompt">&#10095; </span><span class="t-cmd">ls projects/</span></div>
-        <span class="t-out hi">NetRunner/&nbsp; Cerberus/&nbsp; SentinelAI/</span>
-        <span class="t-out">PostWatchAI/&nbsp; FakeNewsDetector/</span>
+        <span class="t-out hi">NetRunner/&nbsp; Biowire/&nbsp; Cerberus/</span>
+        <span class="t-out">SentinelAI/&nbsp; PostWatchAI/&nbsp; FakeNewsDetector/</span>
         <div style="margin-top:.7rem"><span class="t-prompt">&#10095; </span><span class="t-cursor"></span></div>
       </div>
     </div>
@@ -348,6 +349,16 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
         <span class="tag">Playwright</span><span class="tag">Docker</span><span class="tag">Flask</span>
       </div>
       <a href="https://github.com/beratfoglu/NetRunner" target="_blank" class="card-link" data-en="VIEW ON GITHUB →" data-tr="GITHUB'DA GÖR →">VIEW ON GITHUB &rarr;</a>
+    </div>
+    <div class="card featured reveal">
+      <span class="badge badge-h">HEALTH TECH / AI</span>
+      <h3 class="card-title">Biowire</h3>
+      <p class="card-desc" data-en="A full-stack personal health platform built around a custom 5-layer Mamdani fuzzy inference engine for symptom triage, with an LLM-powered clinical assistant for urgency scoring and specialist routing." data-tr="Semptom triyajı için özel 5 katmanlı Mamdani fuzzy çıkarım motoru üzerine kurulu, aciliyet skorlaması ve uzmanlık alanı yönlendirmesi için LLM destekli klinik asistana sahip full-stack kişisel sağlık platformu.">A full-stack personal health platform built around a custom 5-layer Mamdani fuzzy inference engine for symptom triage, with an LLM-powered clinical assistant for urgency scoring and specialist routing.</p>
+      <div class="tags">
+        <span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">Fuzzy Logic</span>
+        <span class="tag">Supabase</span><span class="tag">Groq LLM</span><span class="tag">TypeScript</span>
+      </div>
+      <a href="https://github.com/beratfoglu/biowire" target="_blank" class="card-link" data-en="VIEW ON GITHUB →" data-tr="GITHUB'DA GÖR →">VIEW ON GITHUB &rarr;</a>
     </div>
     <div class="card reveal">
       <span class="badge badge-m">ML / FINTECH</span>
@@ -398,6 +409,7 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
         <div class="stack-item"><div class="dot dp"></div>TF-IDF Vectorization</div>
         <div class="stack-item"><div class="dot dp"></div>Shannon Entropy</div>
         <div class="stack-item"><div class="dot dp"></div>Groq API (LLaMA 3.3)</div>
+        <div class="stack-item"><div class="dot dp"></div>scikit-fuzzy (Mamdani)</div>
       </div>
     </div>
     <div class="stack-cat reveal">
@@ -405,6 +417,7 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
       <div class="stack-items">
         <div class="stack-item"><div class="dot db"></div>Python 3</div>
         <div class="stack-item"><div class="dot db"></div>Flask + Flask-CORS</div>
+        <div class="stack-item"><div class="dot db"></div>FastAPI</div>
         <div class="stack-item"><div class="dot db"></div>SQLite</div>
         <div class="stack-item"><div class="dot db"></div>REST APIs</div>
         <div class="stack-item"><div class="dot db"></div>Playwright</div>
@@ -412,6 +425,8 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
         <div class="stack-item"><div class="dot db"></div>Pandas / NumPy</div>
         <div class="stack-item"><div class="dot db"></div>HaveIBeenPwned API</div>
         <div class="stack-item"><div class="dot db"></div>Mail.tm API</div>
+        <div class="stack-item"><div class="dot db"></div>Supabase (Postgres/Auth)</div>
+        <div class="stack-item"><div class="dot db"></div>httpx (async)</div>
       </div>
     </div>
     <div class="stack-cat reveal">
@@ -433,6 +448,11 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
         <div class="stack-item"><div class="dot dr"></div>WebRTC APIs</div>
         <div class="stack-item"><div class="dot dr"></div>Web Crypto API</div>
         <div class="stack-item"><div class="dot dr"></div>Fetch API</div>
+        <div class="stack-item"><div class="dot dr"></div>Next.js (App Router)</div>
+        <div class="stack-item"><div class="dot dr"></div>TypeScript</div>
+        <div class="stack-item"><div class="dot dr"></div>Tailwind CSS</div>
+        <div class="stack-item"><div class="dot dr"></div>shadcn/ui</div>
+        <div class="stack-item"><div class="dot dr"></div>Framer Motion</div>
       </div>
     </div>
   </div>
