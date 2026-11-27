@@ -183,6 +183,10 @@ section { padding: 7rem 4rem; }
 .tag { font-family: var(--mono); font-size: .62rem; color: var(--text); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); padding: .18rem .55rem; letter-spacing: .04em; }
 .card-link { font-family: var(--mono); font-size: .7rem; color: var(--green); text-decoration: none; letter-spacing: .1em; display: inline-flex; align-items: center; gap: .4rem; transition: gap .2s; }
 .card-link:hover { gap: .8rem; }
+.early-item { border-top: 1px solid var(--border); padding: .9rem 0 .2rem; }
+.early-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .35rem; }
+.early-name { font-family: var(--display); font-size: .82rem; font-weight: 700; color: #fff; letter-spacing: .04em; }
+.early-desc { font-size: .88rem; color: var(--text); line-height: 1.65; font-weight: 300; }
 
 #stack { background: var(--bg2); }
 .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
@@ -402,19 +406,6 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
       <a href="https://github.com/beratfoglu/biowire" target="_blank" rel="noopener" class="card-link" data-en="VIEW ON GITHUB &rarr;" data-de="AUF GITHUB ANSEHEN &rarr;">VIEW ON GITHUB &rarr;</a>
     </div>
 
-    <!-- Cerberus -->
-    <div class="card reveal">
-      <span class="badge badge-m">ML / FINTECH</span>
-      <h3 class="card-title">Cerberus</h3>
-      <p class="card-desc"
-         data-en="Real-time credit card fraud detection on highly imbalanced data — a class-weighted Random Forest with an interactive dashboard for precision/recall threshold tuning."
-         data-de="Betrugserkennung bei Kreditkartentransaktionen in Echtzeit auf stark unausgeglichenen Daten – ein klassengewichteter Random Forest mit interaktivem Dashboard zur Abstimmung des Precision/Recall-Schwellenwerts.">Real-time credit card fraud detection on highly imbalanced data — a class-weighted Random Forest with an interactive dashboard for precision/recall threshold tuning.</p>
-      <div class="tags">
-        <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Random Forest</span>
-      </div>
-      <a href="https://github.com/beratfoglu/Cerberus" target="_blank" rel="noopener" class="card-link" data-en="VIEW ON GITHUB &rarr;" data-de="AUF GITHUB ANSEHEN &rarr;">VIEW ON GITHUB &rarr;</a>
-    </div>
-
     <!-- Sentinel AI -->
     <div class="card reveal">
       <span class="badge badge-s">SECURITY / ML</span>
@@ -428,17 +419,31 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
       <a href="https://github.com/beratfoglu/sentinel-ai" target="_blank" rel="noopener" class="card-link" data-en="VIEW ON GITHUB &rarr;" data-de="AUF GITHUB ANSEHEN &rarr;">VIEW ON GITHUB &rarr;</a>
     </div>
 
-    <!-- Fake News Detector -->
+    <!-- Early Work (compact archive of first ML projects) -->
     <div class="card reveal">
-      <span class="badge badge-m">NLP / ML</span>
-      <h3 class="card-title">Fake News Detector</h3>
-      <p class="card-desc"
-         data-en="NLP-powered fake news classification (TF-IDF + Passive Aggressive Classifier), later extended with multi-language input and a Flask web UI for live URL analysis. The project that started my journey into machine learning."
-         data-de="NLP-basierte Klassifikation von Fake News (TF-IDF + Passive Aggressive Classifier), später erweitert um mehrsprachige Eingaben und eine Flask-Weboberfläche zur Live-Analyse von URLs. Das Projekt, mit dem mein Weg ins Machine Learning begann.">NLP-powered fake news classification (TF-IDF + Passive Aggressive Classifier), later extended with multi-language input and a Flask web UI for live URL analysis. The project that started my journey into machine learning.</p>
-      <div class="tags">
-        <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Classification</span>
+      <span class="badge badge-m">ARCHIVE</span>
+      <h3 class="card-title" data-en="Early Work" data-de="Frühe Projekte">Early Work</h3>
+      <p class="card-desc" data-en="The first ML projects that started it all." data-de="Die ersten ML-Projekte, mit denen alles begann.">The first ML projects that started it all.</p>
+
+      <div class="early-item">
+        <div class="early-head">
+          <span class="early-name">Cerberus</span>
+          <a href="https://github.com/beratfoglu/Cerberus" target="_blank" rel="noopener" class="card-link">GITHUB &rarr;</a>
+        </div>
+        <p class="early-desc"
+           data-en="Credit card fraud detection on imbalanced data — class-weighted Random Forest with a precision/recall threshold dashboard."
+           data-de="Kreditkarten-Betrugserkennung auf unausgeglichenen Daten – klassengewichteter Random Forest mit Dashboard für den Precision/Recall-Schwellenwert.">Credit card fraud detection on imbalanced data — class-weighted Random Forest with a precision/recall threshold dashboard.</p>
       </div>
-      <a href="https://github.com/beratfoglu/Fake-News-Detection-Project" target="_blank" rel="noopener" class="card-link" data-en="VIEW ON GITHUB &rarr;" data-de="AUF GITHUB ANSEHEN &rarr;">VIEW ON GITHUB &rarr;</a>
+
+      <div class="early-item">
+        <div class="early-head">
+          <span class="early-name">Fake News Detector</span>
+          <a href="https://github.com/beratfoglu/Fake-News-Detection-Project" target="_blank" rel="noopener" class="card-link">GITHUB &rarr;</a>
+        </div>
+        <p class="early-desc"
+           data-en="TF-IDF + Passive Aggressive Classifier, later extended with multi-language input and a Flask UI for live URL analysis."
+           data-de="TF-IDF + Passive Aggressive Classifier, später erweitert um mehrsprachige Eingaben und eine Flask-Oberfläche zur Live-Analyse von URLs.">TF-IDF + Passive Aggressive Classifier, later extended with multi-language input and a Flask UI for live URL analysis.</p>
+      </div>
     </div>
 
   </div>
