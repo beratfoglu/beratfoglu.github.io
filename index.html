@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>beratfoglu — AI & Backend Developer</title>
+<title>Berat Fettahoğlu — Full-Stack & AI Developer</title>
+<meta name="description" content="Berat Fettahoğlu — Full-stack developer based in Switzerland, building AI-powered web platforms end to end: fine-tuned LLMs, RAG pipelines, explainable health tech and privacy-first security tools.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23050508'/><rect width='16' height='16' rx='3' fill='none' stroke='%2300ff9f' stroke-width='1' opacity='0.5'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Courier New, monospace' font-weight='900' font-size='7.5' fill='%2300ff9f'>BF</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -150,6 +151,7 @@ section { padding: 7rem 4rem; }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
 .about-text p { font-size: 1rem; color: var(--text); line-height: 1.9; margin-bottom: 1.4rem; font-weight: 300; }
 .about-text strong { color: var(--green); font-weight: 600; }
+.about-quote { color: var(--green); font-style: italic; border-left: 2px solid var(--green); padding-left: 1rem; margin-top: 1.8rem; }
 .terminal { background: var(--bg3); border: 1px solid var(--border); font-family: var(--mono); font-size: .78rem; }
 .t-bar { display: flex; align-items: center; gap: .45rem; padding: .6rem 1rem; background: rgba(255,255,255,.02); border-bottom: 1px solid var(--border); }
 .t-dot { width: 10px; height: 10px; border-radius: 50%; }
@@ -236,22 +238,28 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
 </head>
 <body>
 
+<!--
+  TRANSLATIONS
+  Every translatable element carries data-en and data-de attributes.
+  To edit text: change BOTH attributes AND the visible default (English) text inside the tag.
+-->
+
 <div id="cur-dot"></div>
 <div id="cur-ring"></div>
 
 <!-- ── MOBILE DRAWER (sits behind nav z-index) ── -->
 <div class="nav-drawer" id="navDrawer">
   <ul>
-    <li><a href="#about"    data-en="About"    data-tr="Hakkımda"  onclick="closeDrawer()">About</a></li>
-    <li><a href="#projects" data-en="Projects" data-tr="Projeler"  onclick="closeDrawer()">Projects</a></li>
-    <li><a href="#stack"    data-en="Stack"    data-tr="Stack"     onclick="closeDrawer()">Stack</a></li>
-    <li><a href="#contact"  data-en="Contact"  data-tr="İletişim"  onclick="closeDrawer()">Contact</a></li>
+    <li><a href="#about"    data-en="About"    data-de="Über mich" onclick="closeDrawer()">About</a></li>
+    <li><a href="#projects" data-en="Projects" data-de="Projekte"  onclick="closeDrawer()">Projects</a></li>
+    <li><a href="#stack"    data-en="Stack"    data-de="Stack"     onclick="closeDrawer()">Stack</a></li>
+    <li><a href="#contact"  data-en="Contact"  data-de="Kontakt"   onclick="closeDrawer()">Contact</a></li>
   </ul>
   <div class="drawer-lang">
-    <button class="lang-toggle" onclick="toggleLang()">
-      <span class="lbl active" id="lbl-en-d">EN</span>
+    <button class="lang-toggle" onclick="toggleLang()" aria-label="Switch language">
+      <span class="lbl lbl-en active">EN</span>
       <span class="sep">/</span>
-      <span class="lbl" id="lbl-tr-d">TR</span>
+      <span class="lbl lbl-de">DE</span>
     </button>
   </div>
 </div>
@@ -261,15 +269,15 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
 
   <!-- desktop -->
   <ul class="nav-links">
-    <li><a href="#about"    data-en="About"    data-tr="Hakkımda">About</a></li>
-    <li><a href="#projects" data-en="Projects" data-tr="Projeler">Projects</a></li>
-    <li><a href="#stack"    data-en="Stack"    data-tr="Stack">Stack</a></li>
-    <li><a href="#contact"  data-en="Contact"  data-tr="İletişim">Contact</a></li>
+    <li><a href="#about"    data-en="About"    data-de="Über mich">About</a></li>
+    <li><a href="#projects" data-en="Projects" data-de="Projekte">Projects</a></li>
+    <li><a href="#stack"    data-en="Stack"    data-de="Stack">Stack</a></li>
+    <li><a href="#contact"  data-en="Contact"  data-de="Kontakt">Contact</a></li>
     <li>
-      <button class="lang-toggle" onclick="toggleLang()">
-        <span class="lbl active" id="lbl-en">EN</span>
+      <button class="lang-toggle" onclick="toggleLang()" aria-label="Switch language">
+        <span class="lbl lbl-en active">EN</span>
         <span class="sep">/</span>
-        <span class="lbl" id="lbl-tr">TR</span>
+        <span class="lbl lbl-de">DE</span>
       </button>
     </li>
   </ul>
@@ -280,36 +288,44 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
   </button>
 </nav>
 
+<!-- ══════════════ HERO ══════════════ -->
 <section id="hero">
   <div class="hero-grid"></div>
   <div class="hero-glow"></div>
   <div class="hero-content">
     <p class="hero-eyebrow"><span id="eyebrow-text"></span></p>
     <h1 class="hero-name"><span class="glitch" data-text="beratfoglu">berat<span class="g">foglu</span></span></h1>
-    <p class="hero-sub">// <span class="hl" data-en="AI &amp; Backend Developer" data-tr="AI &amp; Backend Geliştirici">AI &amp; Backend Developer</span> &mdash; <span data-en="4th Year CS Student" data-tr="4. Sınıf Bilgisayar Müh.">4th Year CS Student</span></p>
-    <p class="hero-bio" data-en="Building privacy-first tools at the intersection of <strong>machine learning</strong>, <strong>cybersecurity</strong>, and <strong>backend engineering</strong>. I design systems that leave no trace." data-tr="<strong>Makine öğrenmesi</strong>, <strong>siber güvenlik</strong> ve <strong>backend mühendisliğinin</strong> kesişiminde gizlilik odaklı araçlar geliştiriyorum. İz bırakmayan sistemler tasarlıyorum.">
-      Building privacy-first tools at the intersection of <strong>machine learning</strong>,
-      <strong>cybersecurity</strong>, and <strong>backend engineering</strong>.
-      I design systems that leave no trace.
+    <p class="hero-sub">// <span class="hl" data-en="Full-Stack &amp; AI Developer" data-de="Full-Stack- &amp; KI-Entwickler">Full-Stack &amp; AI Developer</span> &mdash; <span>B.Sc. Computer Engineering</span></p>
+    <p class="hero-bio"
+       data-en="I build AI-powered web platforms end to end — from the <strong>frontend</strong> and <strong>backend</strong> to the <strong>machine learning</strong> inside them: fine-tuned LLMs, RAG pipelines, explainable health tech and privacy-first security tools. Based in Switzerland."
+       data-de="Ich entwickle KI-gestützte Webplattformen von A bis Z – vom <strong>Frontend</strong> über das <strong>Backend</strong> bis zum <strong>Machine Learning</strong> darin: feinabgestimmte LLMs, RAG-Pipelines, erklärbare Health-Tech und datenschutzorientierte Security-Tools. Wohnhaft in der Schweiz.">
+      I build AI-powered web platforms end to end — from the <strong>frontend</strong> and
+      <strong>backend</strong> to the <strong>machine learning</strong> inside them: fine-tuned LLMs,
+      RAG pipelines, explainable health tech and privacy-first security tools. Based in Switzerland.
     </p>
     <div class="cta-row">
-      <a href="#projects" class="btn btn-primary" data-en="VIEW PROJECTS →" data-tr="PROJELERİ GÖR →">VIEW PROJECTS &rarr;</a>
-      <a href="#contact" class="btn btn-ghost" data-en="GET IN TOUCH" data-tr="İLETİŞİME GEÇ">GET IN TOUCH</a>
+      <a href="#projects" class="btn btn-primary" data-en="VIEW PROJECTS &rarr;" data-de="PROJEKTE ANSEHEN &rarr;">VIEW PROJECTS &rarr;</a>
+      <a href="#contact" class="btn btn-ghost" data-en="GET IN TOUCH" data-de="KONTAKT AUFNEHMEN">GET IN TOUCH</a>
     </div>
   </div>
 </section>
 
+<!-- ══════════════ ABOUT ══════════════ -->
 <section id="about">
   <div class="sec-header reveal">
     <span class="sec-num">01 //</span>
-    <h2 class="sec-title" data-en="ABOUT" data-tr="HAKKIMDA">ABOUT</h2>
+    <h2 class="sec-title" data-en="ABOUT" data-de="ÜBER MICH">ABOUT</h2>
     <div class="sec-line"></div>
   </div>
   <div class="about-grid">
     <div class="about-text reveal">
-      <p data-en="I'm a 4th year Computer Engineering student focused on <strong>AI engineering</strong>, <strong>security engineering</strong>, and <strong>machine learning</strong>. My approach: build iteratively, always push further than the last project." data-tr="<strong>AI mühendisliği</strong>, <strong>güvenlik mühendisliği</strong> ve <strong>makine öğrenmesi</strong> üzerine odaklanan 4. sınıf Bilgisayar Mühendisliği öğrencisiyim. Yaklaşımım: iteratif inşa et, her projede bir öncekinin ötesine geç.">I'm a 4th year Computer Engineering student focused on <strong>AI engineering</strong>, <strong>security engineering</strong>, and <strong>machine learning</strong>. My approach: build iteratively, always push further than the last project.</p>
-      <p data-en="Starting from simple ML classifiers, I've progressively built more complex systems — culminating in <strong>NetRunner</strong>, a 12-tool privacy toolkit combining NLP, transformer models, headless browsers, and Docker microservices." data-tr="Basit ML sınıflandırıcılardan başlayarak giderek daha karmaşık sistemler kurdum — NLP, transformer modeller, headless tarayıcılar ve Docker mikro servislerini bir araya getiren 12 araçlık gizlilik paketi <strong>NetRunner</strong> ile sonuçlandı.">Starting from simple ML classifiers, I've progressively built more complex systems — culminating in <strong>NetRunner</strong>, a 12-tool privacy toolkit combining NLP, transformer models, headless browsers, and Docker microservices.</p>
-      <p style="color: var(--green); font-style: italic; border-left: 2px solid var(--green); padding-left: 1rem; margin-top: 1.8rem;" data-en="I believe creativity and vision matter more than raw technical depth in the AI era. Privacy as a design principle, not an afterthought." data-tr="AI çağında yaratıcılık ve vizyon, ham teknik derinlikten daha önemlidir. Gizlilik bir tasarım ilkesi olmalı, sonradan akla gelen bir şey değil.">I believe creativity and vision matter more than raw technical depth in the AI era. Privacy as a design principle, not an afterthought.</p>
+      <p data-en="I'm a Computer Engineering graduate (B.Sc., Zonguldak Bülent Ecevit University, 2026) and a <strong>full-stack developer</strong> focused on <strong>AI and machine learning</strong>. I build web platforms end to end — Next.js frontend, FastAPI/Flask backend, Supabase/Postgres, Docker — with the ML models at their core."
+         data-de="Ich habe mein Studium in Computer Engineering abgeschlossen (B.Sc., Zonguldak Bülent Ecevit University, 2026) und arbeite als <strong>Full-Stack-Entwickler</strong> mit Schwerpunkt <strong>KI und Machine Learning</strong>. Ich baue Webplattformen von A bis Z – Next.js-Frontend, FastAPI/Flask-Backend, Supabase/Postgres, Docker – mit den ML-Modellen als Kern.">I'm a Computer Engineering graduate (B.Sc., Zonguldak Bülent Ecevit University, 2026) and a <strong>full-stack developer</strong> focused on <strong>AI and machine learning</strong>. I build web platforms end to end — Next.js frontend, FastAPI/Flask backend, Supabase/Postgres, Docker — with the ML models at their core.</p>
+      <p data-en="Starting from simple ML classifiers, I've progressively built more complex systems: <strong>NetRunner</strong>, a 12-tool privacy toolkit on Dockerized microservices; <strong>Biowire</strong>, a health platform with an explainable fuzzy-logic triage engine; and <strong>NYX</strong>, a QLoRA fine-tuned LLM with a RAG pipeline, built end to end during my Microsoft internship."
+         data-de="Angefangen bei einfachen ML-Klassifikatoren habe ich Schritt für Schritt komplexere Systeme gebaut: <strong>NetRunner</strong>, ein Privacy-Toolkit mit 12 Tools auf Docker-Microservices; <strong>Biowire</strong>, eine Gesundheitsplattform mit erklärbarer Fuzzy-Logic-Triage; und <strong>NYX</strong>, ein mit QLoRA feinabgestimmtes LLM mit RAG-Pipeline, das ich während meines Microsoft-Praktikums von Grund auf entwickelt habe.">Starting from simple ML classifiers, I've progressively built more complex systems: <strong>NetRunner</strong>, a 12-tool privacy toolkit on Dockerized microservices; <strong>Biowire</strong>, a health platform with an explainable fuzzy-logic triage engine; and <strong>NYX</strong>, a QLoRA fine-tuned LLM with a RAG pipeline, built end to end during my Microsoft internship.</p>
+      <p class="about-quote"
+         data-en="Privacy as a design principle, not an afterthought — and every model shipped with its limits documented."
+         data-de="Privacy by Design statt nachträglicher Korrektur – und jedes Modell mit offen dokumentierten Grenzen.">Privacy as a design principle, not an afterthought — and every model shipped with its limits documented.</p>
     </div>
     <div class="terminal reveal">
       <div class="t-bar">
@@ -320,9 +336,11 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
         <div><span class="t-prompt">&#10095; </span><span class="t-cmd">whoami</span></div>
         <span class="t-out hi">berat_fettahoglu</span>
         <div style="margin-top:.7rem"><span class="t-prompt">&#10095; </span><span class="t-cmd">cat status.json</span></div>
-        <span class="t-out">&#123; "role": "AI &amp; Backend Developer",</span>
-        <span class="t-out">&nbsp;&nbsp;"year": "4th Year CS",</span>
-        <span class="t-out">&nbsp;&nbsp;"focus": ["ML","AI","Backend"],</span>
+        <span class="t-out">&#123; "role": "Full-Stack &amp; AI Developer",</span>
+        <span class="t-out">&nbsp;&nbsp;"degree": "B.Sc. Computer Engineering",</span>
+        <span class="t-out">&nbsp;&nbsp;"location": "Switzerland",</span>
+        <span class="t-out">&nbsp;&nbsp;"focus": ["Full-Stack","ML","LLM"],</span>
+        <span class="t-out">&nbsp;&nbsp;"languages": ["TR","EN","DE (learning)"],</span>
         <span class="t-out hi">&nbsp;&nbsp;"available": true &#125;</span>
         <div style="margin-top:.7rem"><span class="t-prompt">&#10095; </span><span class="t-cmd">ls projects/</span></div>
         <span class="t-out hi">NYX/&nbsp; NetRunner/&nbsp; Biowire/&nbsp; Cerberus/</span>
@@ -333,77 +351,104 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
   </div>
 </section>
 
+<!-- ══════════════ PROJECTS ══════════════ -->
 <section id="projects">
   <div class="sec-header reveal">
     <span class="sec-num">02 //</span>
-    <h2 class="sec-title" data-en="PROJECTS" data-tr="PROJELER">PROJECTS</h2>
+    <h2 class="sec-title" data-en="PROJECTS" data-de="PROJEKTE">PROJECTS</h2>
     <div class="sec-line"></div>
   </div>
   <div class="projects-grid">
+
+    <!-- NYX -->
     <div class="card featured reveal">
       <span class="badge badge-m">AI / RESEARCH</span>
       <h3 class="card-title">NYX</h3>
-      <p class="card-desc" data-en="A locally-run research assistant powered by a custom fine-tuned Phi-4-mini-instruct model (QLoRA/Unsloth), grounded in your own documents via a LangGraph RAG pipeline, with real-time token streaming, source citations, and biomedical knowledge graph extraction — nothing ever leaves your machine." data-tr="Özel olarak fine-tune edilmiş Phi-4-mini-instruct modeli (QLoRA/Unsloth) ile çalışan, LangGraph tabanlı RAG pipeline'ıyla kendi belgelerine dayanan, gerçek zamanlı token akışı, kaynak atıfları ve biyomedikal bilgi grafiği çıkarımı sunan, tamamen yerel çalışan bir araştırma asistanı.">A locally-run research assistant powered by a custom fine-tuned Phi-4-mini-instruct model (QLoRA/Unsloth), grounded in your own documents via a LangGraph RAG pipeline, with real-time token streaming, source citations, and biomedical knowledge graph extraction — nothing ever leaves your machine.</p>
+      <p class="card-desc"
+         data-en="A locally-run research assistant powered by a custom fine-tuned Phi-4-mini-instruct model (QLoRA/Unsloth), grounded in your own documents via a LangGraph RAG pipeline, with real-time token streaming, source citations, and biomedical knowledge graph extraction. The model runs entirely on your own GPU — no third-party LLM APIs. Built as my Microsoft internship project."
+         data-de="Ein lokal betriebener Research-Assistent auf Basis eines eigens feinabgestimmten Phi-4-mini-instruct-Modells (QLoRA/Unsloth), der über eine LangGraph-RAG-Pipeline auf den eigenen Dokumenten aufbaut – mit Token-Streaming in Echtzeit, Quellenangaben und biomedizinischer Knowledge-Graph-Extraktion. Das Modell läuft vollständig auf der eigenen GPU, ohne externe LLM-APIs. Entstanden als Projekt meines Microsoft-Praktikums.">A locally-run research assistant powered by a custom fine-tuned Phi-4-mini-instruct model (QLoRA/Unsloth), grounded in your own documents via a LangGraph RAG pipeline, with real-time token streaming, source citations, and biomedical knowledge graph extraction. The model runs entirely on your own GPU — no third-party LLM APIs. Built as my Microsoft internship project.</p>
       <div class="tags">
         <span class="tag">Phi-4-mini + QLoRA</span><span class="tag">LangGraph</span><span class="tag">ChromaDB</span>
-        <span class="tag">scispaCy</span><span class="tag">Next.js</span><span class="tag">Supabase</span>
+        <span class="tag">scispaCy</span><span class="tag">FastAPI</span><span class="tag">Next.js</span><span class="tag">Supabase</span>
       </div>
-      <a href="https://github.com/beratfoglu/NYX" target="_blank" class="card-link" data-en="VIEW ON GITHUB →" data-tr="GITHUB'DA GÖR →">VIEW ON GITHUB &rarr;</a>
+      <a href="https://github.com/beratfoglu/NYX" target="_blank" rel="noopener" class="card-link" data-en="VIEW ON GITHUB &rarr;" data-de="AUF GITHUB ANSEHEN &rarr;">VIEW ON GITHUB &rarr;</a>
     </div>
+
+    <!-- NetRunner -->
     <div class="card featured reveal">
       <span class="badge badge-f">FLAGSHIP</span>
       <h3 class="card-title">NetRunner</h3>
-      <p class="card-desc" data-en="A cyberpunk-inspired digital privacy toolkit. 12 tools, local AI, zero data stored. Built with Python microservices, transformer models, and Docker — all running on your own machine." data-tr="Siber punk temalı dijital gizlilik araç seti. 12 araç, yerel AI, sıfır veri depolama. Python mikro servisleri, transformer modeller ve Docker ile inşa edildi — tamamen kendi makinende çalışır.">A cyberpunk-inspired digital privacy toolkit. 12 tools, local AI, zero data stored. Built with Python microservices, transformer models, and Docker — all running on your own machine.</p>
+      <p class="card-desc"
+         data-en="A cyberpunk-inspired digital privacy toolkit. 12 tools across 10 Dockerized Python microservices, with locally-run ML models (DistilBERT, Random Forest, spaCy) and stateless request handling — your inputs are never persisted."
+         data-de="Ein Cyberpunk-inspiriertes Toolkit für digitale Privatsphäre. 12 Tools auf 10 dockerisierten Python-Microservices, mit lokal laufenden ML-Modellen (DistilBERT, Random Forest, spaCy) und zustandsloser Verarbeitung – Eingaben werden nie gespeichert.">A cyberpunk-inspired digital privacy toolkit. 12 tools across 10 Dockerized Python microservices, with locally-run ML models (DistilBERT, Random Forest, spaCy) and stateless request handling — your inputs are never persisted.</p>
       <div class="tags">
         <span class="tag">Python</span><span class="tag">DistilBERT</span><span class="tag">spaCy</span>
         <span class="tag">Playwright</span><span class="tag">Docker</span><span class="tag">Flask</span>
       </div>
-      <a href="https://github.com/beratfoglu/NetRunner" target="_blank" class="card-link" data-en="VIEW ON GITHUB →" data-tr="GITHUB'DA GÖR →">VIEW ON GITHUB &rarr;</a>
+      <a href="https://github.com/beratfoglu/NetRunner" target="_blank" rel="noopener" class="card-link" data-en="VIEW ON GITHUB &rarr;" data-de="AUF GITHUB ANSEHEN &rarr;">VIEW ON GITHUB &rarr;</a>
     </div>
+
+    <!-- Biowire -->
     <div class="card featured reveal">
       <span class="badge badge-h">HEALTH TECH / AI</span>
       <h3 class="card-title">Biowire</h3>
-      <p class="card-desc" data-en="A full-stack personal health platform built around a custom 5-layer Mamdani fuzzy inference engine for symptom triage, with an LLM-powered clinical assistant for urgency scoring and specialist routing." data-tr="Semptom triyajı için özel 5 katmanlı Mamdani fuzzy çıkarım motoru üzerine kurulu, aciliyet skorlaması ve uzmanlık alanı yönlendirmesi için LLM destekli klinik asistana sahip full-stack kişisel sağlık platformu.">A full-stack personal health platform built around a custom 5-layer Mamdani fuzzy inference engine for symptom triage, with an LLM-powered clinical assistant for urgency scoring and specialist routing.</p>
+      <p class="card-desc"
+         data-en="A full-stack personal health platform built around a custom 5-layer Mamdani fuzzy inference engine for symptom triage, with an LLM-powered clinical assistant for urgency scoring and specialist routing. Educational prototype — not a medical device."
+         data-de="Eine Full-Stack-Gesundheitsplattform rund um eine eigene 5-stufige Mamdani-Fuzzy-Inferenz-Engine für die Symptom-Triage, ergänzt durch einen LLM-gestützten klinischen Assistenten für Dringlichkeitsbewertung und Facharzt-Zuweisung. Bildungsprototyp – kein Medizinprodukt.">A full-stack personal health platform built around a custom 5-layer Mamdani fuzzy inference engine for symptom triage, with an LLM-powered clinical assistant for urgency scoring and specialist routing. Educational prototype — not a medical device.</p>
       <div class="tags">
         <span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">Fuzzy Logic</span>
         <span class="tag">Supabase</span><span class="tag">Groq LLM</span><span class="tag">TypeScript</span>
       </div>
-      <a href="https://github.com/beratfoglu/biowire" target="_blank" class="card-link" data-en="VIEW ON GITHUB →" data-tr="GITHUB'DA GÖR →">VIEW ON GITHUB &rarr;</a>
+      <a href="https://github.com/beratfoglu/biowire" target="_blank" rel="noopener" class="card-link" data-en="VIEW ON GITHUB &rarr;" data-de="AUF GITHUB ANSEHEN &rarr;">VIEW ON GITHUB &rarr;</a>
     </div>
+
+    <!-- Cerberus -->
     <div class="card reveal">
       <span class="badge badge-m">ML / FINTECH</span>
       <h3 class="card-title">Cerberus</h3>
-      <p class="card-desc" data-en="Real-time credit card fraud detection with an interactive dashboard for threshold tuning and live transaction analysis." data-tr="Eşik ayarı ve canlı işlem analizi için interaktif dashboard ile gerçek zamanlı kredi kartı dolandırıcılığı tespiti.">Real-time credit card fraud detection with an interactive dashboard for threshold tuning and live transaction analysis.</p>
+      <p class="card-desc"
+         data-en="Real-time credit card fraud detection on highly imbalanced data — a class-weighted Random Forest with an interactive dashboard for precision/recall threshold tuning."
+         data-de="Betrugserkennung bei Kreditkartentransaktionen in Echtzeit auf stark unausgeglichenen Daten – ein klassengewichteter Random Forest mit interaktivem Dashboard zur Abstimmung des Precision/Recall-Schwellenwerts.">Real-time credit card fraud detection on highly imbalanced data — a class-weighted Random Forest with an interactive dashboard for precision/recall threshold tuning.</p>
       <div class="tags">
         <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Random Forest</span>
       </div>
-      <a href="https://github.com/beratfoglu/Cerberus" target="_blank" class="card-link" data-en="VIEW ON GITHUB →" data-tr="GITHUB'DA GÖR →">VIEW ON GITHUB &rarr;</a>
+      <a href="https://github.com/beratfoglu/Cerberus" target="_blank" rel="noopener" class="card-link" data-en="VIEW ON GITHUB &rarr;" data-de="AUF GITHUB ANSEHEN &rarr;">VIEW ON GITHUB &rarr;</a>
     </div>
+
+    <!-- Sentinel AI -->
     <div class="card reveal">
       <span class="badge badge-s">SECURITY / ML</span>
       <h3 class="card-title">Sentinel AI</h3>
-      <p class="card-desc" data-en="Phishing URL detection engine. Custom TF-IDF feature engineering with Random Forest — the standalone model powering NetRunner's URL analysis." data-tr="Phishing URL tespit motoru. Özel TF-IDF özellik mühendisliği ve Random Forest — NetRunner'ın URL analizini güçlendiren bağımsız model.">Phishing URL detection engine. Custom TF-IDF feature engineering with Random Forest — the standalone model powering NetRunner's URL analysis.</p>
+      <p class="card-desc"
+         data-en="Phishing URL detection engine: TF-IDF tokens, lexical features, and Shannon entropy feeding a Random Forest (96%+ accuracy on 100K+ URLs). Caught a live phishing link impersonating Lidl Schweiz. Powers NetRunner's URL analysis."
+         data-de="Engine zur Erkennung von Phishing-URLs: TF-IDF-Tokens, lexikalische Merkmale und Shannon-Entropie als Input für einen Random Forest (über 96 % Accuracy auf über 100'000 URLs). Erkannte einen echten Phishing-Link, der sich als Lidl Schweiz ausgab. Grundlage der URL-Analyse in NetRunner.">Phishing URL detection engine: TF-IDF tokens, lexical features, and Shannon entropy feeding a Random Forest (96%+ accuracy on 100K+ URLs). Caught a live phishing link impersonating Lidl Schweiz. Powers NetRunner's URL analysis.</p>
       <div class="tags">
-        <span class="tag">Python</span><span class="tag">TF-IDF</span><span class="tag">Random Forest</span>
+        <span class="tag">Python</span><span class="tag">TF-IDF</span><span class="tag">Shannon Entropy</span><span class="tag">Random Forest</span>
       </div>
-      <a href="https://github.com/beratfoglu/sentinel-ai" target="_blank" class="card-link" data-en="VIEW ON GITHUB →" data-tr="GITHUB'DA GÖR →">VIEW ON GITHUB &rarr;</a>
+      <a href="https://github.com/beratfoglu/sentinel-ai" target="_blank" rel="noopener" class="card-link" data-en="VIEW ON GITHUB &rarr;" data-de="AUF GITHUB ANSEHEN &rarr;">VIEW ON GITHUB &rarr;</a>
     </div>
+
+    <!-- Fake News Detector -->
     <div class="card reveal">
       <span class="badge badge-m">NLP / ML</span>
       <h3 class="card-title">Fake News Detector</h3>
-      <p class="card-desc" data-en="NLP-powered fake news classification. The project that started the journey into machine learning and text analysis." data-tr="NLP destekli sahte haber sınıflandırması. Makine öğrenmesi ve metin analizine giden yolculuğu başlatan proje.">NLP-powered fake news classification. The project that started the journey into machine learning and text analysis.</p>
+      <p class="card-desc"
+         data-en="NLP-powered fake news classification (TF-IDF + Passive Aggressive Classifier), later extended with multi-language input and a Flask web UI for live URL analysis. The project that started my journey into machine learning."
+         data-de="NLP-basierte Klassifikation von Fake News (TF-IDF + Passive Aggressive Classifier), später erweitert um mehrsprachige Eingaben und eine Flask-Weboberfläche zur Live-Analyse von URLs. Das Projekt, mit dem mein Weg ins Machine Learning begann.">NLP-powered fake news classification (TF-IDF + Passive Aggressive Classifier), later extended with multi-language input and a Flask web UI for live URL analysis. The project that started my journey into machine learning.</p>
       <div class="tags">
         <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Classification</span>
       </div>
-      <a href="https://github.com/beratfoglu/Fake-News-Detection-Project" target="_blank" class="card-link" data-en="VIEW ON GITHUB →" data-tr="GITHUB'DA GÖR →">VIEW ON GITHUB &rarr;</a>
+      <a href="https://github.com/beratfoglu/Fake-News-Detection-Project" target="_blank" rel="noopener" class="card-link" data-en="VIEW ON GITHUB &rarr;" data-de="AUF GITHUB ANSEHEN &rarr;">VIEW ON GITHUB &rarr;</a>
     </div>
+
   </div>
 </section>
 
+<!-- ══════════════ TECH STACK ══════════════ -->
 <section id="stack">
   <div class="sec-header reveal">
     <span class="sec-num">03 //</span>
-    <h2 class="sec-title" data-en="TECH STACK" data-tr="TEKNOLOJİLER">TECH STACK</h2>
+    <h2 class="sec-title" data-en="TECH STACK" data-de="TECH STACK">TECH STACK</h2>
     <div class="sec-line"></div>
   </div>
   <div class="stack-grid">
@@ -449,7 +494,7 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
         <div class="stack-item"><div class="dot dy"></div>Docker Compose</div>
         <div class="stack-item"><div class="dot dy"></div>Git / GitHub</div>
         <div class="stack-item"><div class="dot dy"></div>Linux</div>
-        <div class="stack-item"><div class="dot dy"></div>Microservices (x9)</div>
+        <div class="stack-item"><div class="dot dy"></div>Microservices (x10)</div>
         <div class="stack-item"><div class="dot dy"></div>NVIDIA Container Toolkit</div>
       </div>
     </div>
@@ -472,23 +517,28 @@ footer { padding: 1.8rem 4rem; border-top: 1px solid var(--border); display: fle
   </div>
 </section>
 
+<!-- ══════════════ CONTACT ══════════════ -->
 <section id="contact">
   <div class="contact-wrap reveal">
-    <p class="contact-eye" data-en="// OPEN TO OPPORTUNITIES" data-tr="// FIRSATLARA AÇIĞIM">// OPEN TO OPPORTUNITIES</p>
-    <h2 class="contact-h">LET'S <span class="g">CONNECT</span></h2>
-    <p class="contact-p" data-en="Open to internships, collaborations, and interesting projects." data-tr="Staj, iş birliği ve ilginç projelere açığım.">Open to internships, collaborations, and interesting projects.</p>
+    <p class="contact-eye" data-en="// OPEN TO OPPORTUNITIES" data-de="// OFFEN FÜR NEUE MÖGLICHKEITEN">// OPEN TO OPPORTUNITIES</p>
+    <h2 class="contact-h"
+        data-en="LET'S <span class='g'>CONNECT</span>"
+        data-de="KONTAKT <span class='g'>AUFNEHMEN</span>">LET'S <span class="g">CONNECT</span></h2>
+    <p class="contact-p"
+       data-en="Open to junior full-stack, ML/AI and backend roles in Switzerland, collaborations, and interesting projects."
+       data-de="Offen für Junior-Positionen in Full-Stack, ML/AI und Backend in der Schweiz, Kooperationen und spannende Projekte.">Open to junior full-stack, ML/AI and backend roles in Switzerland, collaborations, and interesting projects.</p>
     <div class="contact-links">
-      <a href="https://github.com/beratfoglu" target="_blank" class="c-link">
+      <a href="https://github.com/beratfoglu" target="_blank" rel="noopener" class="c-link">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
         GitHub
       </a>
-      <a href="https://www.linkedin.com/in/beratfoglu/" target="_blank" class="c-link">
+      <a href="https://www.linkedin.com/in/beratfoglu/" target="_blank" rel="noopener" class="c-link">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         LinkedIn
       </a>
     </div>
     <p class="contact-email">
-      <span data-en="or reach me at" data-tr="ya da bana ulaş:">or reach me at</span>
+      <span data-en="or reach me at" data-de="oder per E-Mail:">or reach me at</span>
       <a href="mailto:beratfettahoglu@gmail.com">beratfettahoglu@gmail.com</a>
     </p>
   </div>
@@ -527,7 +577,7 @@ document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
 /* ── EYEBROW TYPEWRITER ── */
 const eyebrow = document.getElementById('eyebrow-text');
-const eyebrowTexts = { en: 'INITIALIZING PROFILE...', tr: 'PROFİL YÜKLENİYOR...' };
+const eyebrowTexts = { en: 'INITIALIZING PROFILE...', de: 'PROFIL WIRD GELADEN...' };
 let typeTimer;
 function typeText(text) {
   clearTimeout(typeTimer);
@@ -535,7 +585,6 @@ function typeText(text) {
   let i = 0;
   (function step() { if (i < text.length) { eyebrow.textContent += text[i++]; typeTimer = setTimeout(step, 55); } })();
 }
-setTimeout(() => typeText(eyebrowTexts.en), 500);
 
 /* ── HAMBURGER / DRAWER ── */
 const hamburger = document.getElementById('hamburger');
@@ -555,23 +604,34 @@ function closeDrawer() {
   document.body.style.overflow = '';
 }
 
-/* ── LANG TOGGLE ── */
+/* ── LANGUAGE (EN / DE) ── */
+const LANGS = ['en', 'de'];
 let lang = 'en';
-function toggleLang() {
-  lang = lang === 'en' ? 'tr' : 'en';
-  const isTR = lang === 'tr';
 
-  // sync all four label elements (desktop + drawer)
-  ['lbl-en','lbl-en-d'].forEach(id => { const el=document.getElementById(id); if(el) el.classList.toggle('active', !isTR); });
-  ['lbl-tr','lbl-tr-d'].forEach(id => { const el=document.getElementById(id); if(el) el.classList.toggle('active',  isTR); });
+function setLang(next) {
+  lang = LANGS.includes(next) ? next : 'en';
+  document.documentElement.lang = lang;
+
+  // toggle labels (desktop + drawer)
+  document.querySelectorAll('.lbl-en').forEach(el => el.classList.toggle('active', lang === 'en'));
+  document.querySelectorAll('.lbl-de').forEach(el => el.classList.toggle('active', lang === 'de'));
 
   // swap content on all translated elements
   document.querySelectorAll('[data-en]').forEach(el => {
-    el.innerHTML = el.getAttribute('data-' + lang);
+    const txt = el.getAttribute('data-' + lang);
+    if (txt !== null) el.innerHTML = txt;
   });
 
   typeText(eyebrowTexts[lang]);
+  try { localStorage.setItem('lang', lang); } catch (e) {}
 }
+
+function toggleLang() { setLang(lang === 'en' ? 'de' : 'en'); }
+
+// restore last chosen language (falls back to EN)
+let savedLang = 'en';
+try { savedLang = localStorage.getItem('lang') || 'en'; } catch (e) {}
+setTimeout(() => setLang(savedLang), 500);
 </script>
 </body>
 </html>
